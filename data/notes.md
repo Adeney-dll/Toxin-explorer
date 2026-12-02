@@ -46,3 +46,11 @@ If you look at the numbers your script just generated, you are actually comparin
     
 - **Batrachotoxin (Poison Dart Frog):** Has a high LogP. It loves fat. It easily dissolves directly into the fatty lipid membrane of the nerve cell. From inside the membrane, it binds to the sodium channel and **forces it locked open**. This causes nerves to fire uncontrollably, causing massive spasms and heart failure.
 
+**Stage 6: Similarity**
+
+The goal is a table showing how structurally alike each pair of toxins is. A score of 1.0 means identical and 0.0 means nothing in common.
+
+The idea has two steps:
+
+- **Fingerprint:** each molecule is turned into a long string of 1s and 0s, where each position records whether a particular small structural piece is present.
+- **Tanimoto score:** two fingerprints are compared. The score is the number of pieces they share divided by the total number of pieces either has.
