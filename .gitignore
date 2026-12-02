@@ -1,2 +1,6 @@
 venv/
 .obsidian/
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
