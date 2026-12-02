@@ -23,6 +23,7 @@ for name in toxin_names:
             "name": name,
             "cid": results[0].cid,
             "formula": results[0].molecular_formula,
+            "smiles": smiles,
             "mol_weight": Descriptors.MolWt(mol),
             "logp": Descriptors.MolLogP(mol),
             "h_donors": rdMolDescriptors.CalcNumHBD(mol),
