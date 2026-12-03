@@ -54,3 +54,6 @@ The idea has two steps:
 
 - **Fingerprint:** each molecule is turned into a long string of 1s and 0s, where each position records whether a particular small structural piece is present.
 - **Tanimoto score:** two fingerprints are compared. The score is the number of pieces they share divided by the total number of pieces either has.
+
+The Tanimoto score is:
+> pieces both have ÷ pieces either has = 2 ÷ 5 = 0.4
