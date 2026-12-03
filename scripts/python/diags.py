@@ -1,4 +1,4 @@
-import os
+"""import os
 import pubchempy as pcp
 from rdkit import Chem
 from rdkit.Chem import Draw
@@ -22,4 +22,17 @@ for name in toxin_names:
     filename = f"images/{name}_2d.png"
     Draw.MolToFile(mol, filename, size=(600, 600))
     
-    print(f"Saved {filename}")
+    print(f"Saved {filename}")"""
+
+
+import pandas as pd
+from rdkit import Chem
+from rdkit.Chem import Draw
+
+table = pd.read_csv("../../data/toxin_descriptors.csv")
+
+for index, row in table.iterrows():
+    name = row["name"]
+    mol = Chem.MolFromSmiles(row["smiles"])
+    Draw.MolToFile(mol, f"../../images/{name}_2d.png", size=(600, 600))
+    print(f"Saved image for {name}")
