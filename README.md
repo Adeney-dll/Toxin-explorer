@@ -7,7 +7,7 @@ A small cheminformatics pipeline that retrieves known toxins from PubChem, calcu
 Toxin Explorer reads a list of toxin names from `data/toxins.txt` and, for each one, retrieves its structure from PubChem, calculates six physicochemical descriptors with RDKit, measures how structurally similar each pair of toxins is, and generates 2D and 3D structure files. R scripts
 then turn the results into comparison charts and a similarity heatmap.
 
-TODO: one sentence in your own words on why you built it.
+<!--TODO: one sentence in your own words on why you built it.-->
 
 **Outputs**
 - `data/toxin_descriptors.csv`: one row per toxin, with its PubChem CID,
@@ -166,4 +166,4 @@ is printed.
 - PubChemPy documentation: https://pubchempy.readthedocs.io
 - RDKit documentation: https://rdkit.org/docs/
 - ggplot2: https://ggplot2.tidyverse.org
-- TODO: primary literature on each toxin (we'll find these together)
+<!--- TODO: primary literature on each toxin (we'll find these together)-->
