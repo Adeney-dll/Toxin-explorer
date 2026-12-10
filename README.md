@@ -103,7 +103,6 @@ All three toxins score low against each other. This measures similarity of chemi
 
 3D structures are generated for each toxin (hydrogens added, shape built with RDKit and refined with the MMFF force field) and saved as SDF files in `data/3d_sdfs`. They are predicted shapes of the neutral form, not measured structures.
 
-## Project structure
 
 ## Project structure
 
