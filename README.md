@@ -24,15 +24,25 @@ This pipeline was assembled as a way to understand the application of python in 
 - **PubChem CID:** 11174599
 - **Formula:** C11H17N3O8
 - **Source:** Isolated from pufferfish, and has since been found in numerous other marine organisms and a few terrestrial species.
-        Bacteria are thought to be the original producers. One recent review reports that more than 150 species of TTX-producing bacteria have been identified, indicating that bacteria are the primary producers of TTX in nature.
+
+
+    Bacteria are thought to be the original producers. More than 148 species of TTX-producing bacteria have been identified, indicating that bacteria are the primary producers of TTX in nature.
+
+
 - **Target:** It selectively blocks the action potentials of voltage-gated sodium channels along nerves, skeletal and cardiac muscle membranes. In other words, it blocks the channel, which stops nerves from firing
 
 ### Batrachotoxin
 - **PubChem CID:** 6324647
 - **Formula:** C31H42N2O6
 - **Source:** Found in frogs of the genus Phyllobates, birds in the genera Pitohui and Ifrita, and beetles in the genus Choresine.
-        The animals don't make it themselves. Neither poison frogs nor poison birds can synthesize BTX, and must obtain it from dietary sources.
-        Choresine beetles are described as a putative source, so the beetle link is a likely explanation, not a settled one.
+
+
+    The animals don't make it themselves. Neither poison frogs nor poison birds can synthesize BTX, and must obtain it from dietary sources.
+
+
+    Choresine beetles are described as a putative source, so the beetle link is a likely explanation, not a settled one.
+
+
 - **Target:** It binds to voltage-gated sodium channels, reducing their ion selectivity and preventing pore closure, which renders them unable to produce action potentials. So it forces the channel open, the opposite of TTX. Its binding site is at the inner pore of the channel.
 
 ### Saxitoxin
@@ -71,19 +81,15 @@ Observations from this table:
 
 ### Structural similarity
 
-Each toxin was converted to a Morgan fingerprint (radius 2, 2048 bits) and
-every pair was scored with the Tanimoto coefficient (0 = no shared
-features, 1 = identical).
+Each toxin was converted to a Morgan fingerprint (radius 2, 2048 bits) and every pair was scored with the Tanimoto coefficient (0 = no shared features, 1 = identical).
 
-| | Tetrodotoxin | Batrachotoxin | Saxitoxin |
-|---|---|---|---|
-| Tetrodotoxin | 1.000 | 0.084 | 0.203 |
-| Batrachotoxin | 0.084 | 1.000 | 0.128 |
-| Saxitoxin | 0.203 | 0.128 | 1.000 |
+|               | Tetrodotoxin | Batrachotoxin | Saxitoxin |
+| ------------- | ------------ | ------------- | --------- |
+| Tetrodotoxin  | 1.000        | 0.084         | 0.203     |
+| Batrachotoxin | 0.084        | 1.000         | 0.128     |
+| Saxitoxin     | 0.203        | 0.128         | 1.000     |
 
-All three toxins score low against each other. This measures similarity of
-chemical structure only. It does not say whether two toxins act in the
-same way.
+All three toxins score low against each other. This measures similarity of chemical structure only. It does not say whether two toxins act in the same way.
 
 ![Similarity heatmap](images/similarity_heatmap.png)
 
@@ -95,22 +101,40 @@ same way.
 
 ### 3D structures
 
-3D structures are generated for each toxin (hydrogens added, shape built
-with RDKit and refined with the MMFF force field) and saved as SDF files in
-`data/`. They are predicted shapes of the neutral form, not measured
-structures.
+3D structures are generated for each toxin (hydrogens added, shape built with RDKit and refined with the MMFF force field) and saved as SDF files in `data/3d_sdfs`. They are predicted shapes of the neutral form, not measured structures.
+
+## Project structure
 
 ## Project structure
 
 ```
 toxin-explorer/
-├── data/            input list, CSV outputs, 3D SDF files
-├── images/          2D drawings and R figures
+├── README.md
+├── .gitignore
+├── data/
+│   ├── toxins.txt                input: one toxin name per line
+│   ├── toxin_descriptors.csv     output: CIDs, SMILES and descriptors
+│   ├── similarity_matrix.csv     output: pairwise Tanimoto scores
+│   └── 3d_sdfs                   output: one 3D structure per toxin
+├── images/
+│   ├── 2d_png                    2D structure drawings
+│   ├── logp_barchart.png         R figure
+│   ├── molweight_barchart.png    R figure
+│   └── similarity_heatmap.png    R figure
 └── scripts/
-    ├── python/      fetch_toxin.py, descriptors.py, similarity.py,
-    │                draw.py, make_3d.py
-    └── r/           TODO: the name of your R script
+    ├── python/
+    │   ├── toxin_fetcher.py      single-toxin PubChem lookup (first test)
+    │   ├── descriptors.py        reads toxins.txt, writes toxin_descriptors.csv (original script)
+    │   ├── descr-2.py            reads toxins.txt, writes toxin_descriptors.csv (simplified script)
+    │   ├── similarity.py         writes similarity_matrix.csv
+    │   ├── diags.py              writes 2D images
+    │   └── plot-3D.py            writes 3D SDF files
+    └── r/
+        └── plot-v                reads the two CSVs, writes the figures
 ```
+
+Run order matters: `descriptors.py` and/or `descr-2.py` creates the CSV that `similarity.py`,
+`diags.py`, `plot-3D.py` and the R script all read.
 
 ## Installation
 
@@ -132,33 +156,22 @@ Run the Python scripts from `scripts/python`, in this order:
 cd scripts/python
 python descriptors.py
 python similarity.py
-python draw.py
-python make_3d.py
+python diags.py
+python plot-3D.py
 ```
 
-`descriptors.py` must run first, because the other scripts read its CSV.
-Then open the project in RStudio and run the R script (TODO: its path).
-It reads the two CSV files and saves the figures to `images/`.
+`descriptors.py` must run first, because the other scripts read its CSV. Then open the project in RStudio and run the R script `scripts/R`. It reads the two CSV files and saves the figures to `images/`.
 
-To use your own compounds, edit `data/toxins.txt` (one name per line) and
-run the scripts again. Names PubChem cannot find are skipped, and a message
-is printed.
+To use your own compounds, edit `data/toxins.txt` (one name per line) and run the scripts again. Names PubChem cannot find are skipped, and a message is printed.
 
 ## Limitations
 
-- Only three toxins are included, which is too few for statistical
-  conclusions.
-- Structural similarity (Tanimoto on Morgan fingerprints) does not imply
-  similar biological action.
-- Descriptors are RDKit calculations, not measurements. Other tools give
-  different values; for example PubChem's own predicted LogP for
-  tetrodotoxin differs from RDKit's.
-- A name search takes the first PubChem match, so each CID should be
-  checked against PubChem.
-- 3D structures are predicted conformations of the neutral form. Some
-  toxins are charged under physiological conditions.
-- Version 1 handles small molecules only. Peptide and protein toxins are
-  not supported.
+- Only three toxins are included, which is too few for statistical conclusions.
+- Structural similarity (Tanimoto on Morgan fingerprints) does not imply similar biological action.
+- Descriptors are RDKit calculations, not measurements. Other tools give different values; for example PubChem's own predicted LogP for tetrodotoxin differs from RDKit's.
+- A name search takes the first PubChem match, so each CID should be checked against PubChem.
+- 3D structures are predicted conformations of the neutral form. Some toxins are charged under physiological conditions.
+- Version 0.5 handles small molecules only. Peptide and protein toxins are not supported.
 
 ## References
 
@@ -166,4 +179,3 @@ is printed.
 - PubChemPy documentation: https://pubchempy.readthedocs.io
 - RDKit documentation: https://rdkit.org/docs/
 - ggplot2: https://ggplot2.tidyverse.org
-<!--- TODO: primary literature on each toxin (we'll find these together)-->
