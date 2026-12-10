@@ -1,13 +1,13 @@
 # Toxin Explorer
 
-A small cheminformatics pipeline that retrieves known toxins from PubChem, calculates their physicochemical properties, compares their structures, and produces figures. Version 0.90 covers small-molecule toxins only, and the project catalogues known compounds.
+A small cheminformatics pipeline that retrieves known toxins from PubChem, calculates their physicochemical properties, compares their structures, and produces figures. Version 0.50 covers small-molecule toxins only, and the project catalogues known compounds.
 
 ## What it does
 
 Toxin Explorer reads a list of toxin names from `data/toxins.txt` and, for each one, retrieves its structure from PubChem, calculates six physicochemical descriptors with RDKit, measures how structurally similar each toxins is to another in pairs, and generates 2D and 3D structure files. R scripts then turn the results into comparison charts and a similarity heatmap.
 
 
-This pipeline is a hobby project assembled as a way to understand the application of python in cheminformatics 
+This pipeline was assembled as a way to understand the application of python in cheminformatics.
 
 **Outputs**
 - `data/toxin_descriptors.csv`: one row per toxin, with its PubChem CID,
@@ -23,23 +23,23 @@ This pipeline is a hobby project assembled as a way to understand the applicatio
 ### Tetrodotoxin
 - **PubChem CID:** 11174599
 - **Formula:** C11H17N3O8
-- **Source:** TODO
-- **Target:** TODO
-- **What the numbers show:** TODO
+- **Source:** Isolated from pufferfish, and has since been found in numerous other marine organisms and a few terrestrial species.
+        Bacteria are thought to be the original producers. One recent review reports that more than 150 species of TTX-producing bacteria have been identified, indicating that bacteria are the primary producers of TTX in nature.
+- **Target:** It selectively blocks the action potentials of voltage-gated sodium channels along nerves, skeletal and cardiac muscle membranes. In other words, it blocks the channel, which stops nerves from firing
 
 ### Batrachotoxin
 - **PubChem CID:** 6324647
 - **Formula:** C31H42N2O6
-- **Source:** TODO
-- **Target:** TODO
-- **What the numbers show:** TODO
+- **Source:** Found in frogs of the genus Phyllobates, birds in the genera Pitohui and Ifrita, and beetles in the genus Choresine.
+        The animals don't make it themselves. Neither poison frogs nor poison birds can synthesize BTX, and must obtain it from dietary sources.
+        Choresine beetles are described as a putative source, so the beetle link is a likely explanation, not a settled one.
+- **Target:** It binds to voltage-gated sodium channels, reducing their ion selectivity and preventing pore closure, which renders them unable to produce action potentials. So it forces the channel open, the opposite of TTX. Its binding site is at the inner pore of the channel.
 
 ### Saxitoxin
 - **PubChem CID:** 56947150
 - **Formula:** C10H17N7O4
-- **Source:** TODO
-- **Target:** TODO
-- **What the numbers show:** TODO
+- **Source:** An alkaloid isolated from marine dinoflagellates and cyanobacteria that causes paralytic shellfish poisoning.
+- **Target:** A marine guanidinium toxin and voltage-gated sodium channel blocker.
 
 ## Results
 
