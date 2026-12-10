@@ -94,10 +94,9 @@ All three toxins score low against each other. This measures similarity of chemi
 ![Similarity heatmap](images/similarity_heatmap.png)
 
 ### 2D structures
-
-![Tetrodotoxin](images/tetrodotoxin_2d.png)
-![Batrachotoxin](images/batrachotoxin_2d.png)
-![Saxitoxin](images/saxitoxin_2d.png)
+<img src="images/2d_png/batrachotoxin_2d.png" alt="batrachotoxin" width="800">
+<img src="images/2d_png/saxitoxin_2d.png" alt="saxitoxin" width="800">
+<img src="images/2d_png/tetrodotoxin_2d.png" alt="tetrodotoxin" width="800">
 
 ### 3D structures
 
