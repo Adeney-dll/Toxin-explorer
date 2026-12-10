@@ -4,10 +4,10 @@ A small cheminformatics pipeline that retrieves known toxins from PubChem, calcu
 
 ## What it does
 
-Toxin Explorer reads a list of toxin names from `data/toxins.txt` and, for each one, retrieves its structure from PubChem, calculates six physicochemical descriptors with RDKit, measures how structurally similar each pair of toxins is, and generates 2D and 3D structure files. R scripts
-then turn the results into comparison charts and a similarity heatmap.
+Toxin Explorer reads a list of toxin names from `data/toxins.txt` and, for each one, retrieves its structure from PubChem, calculates six physicochemical descriptors with RDKit, measures how structurally similar each toxins is to another in pairs, and generates 2D and 3D structure files. R scripts then turn the results into comparison charts and a similarity heatmap.
 
-<!--TODO: one sentence in your own words on why you built it.-->
+
+This pipeline is a hobby project assembled as a way to understand the application of python in cheminformatics 
 
 **Outputs**
 - `data/toxin_descriptors.csv`: one row per toxin, with its PubChem CID,
@@ -15,7 +15,7 @@ then turn the results into comparison charts and a similarity heatmap.
 - `data/similarity_matrix.csv`: pairwise structural similarity (Tanimoto
   scores from 0 to 1)
 - `images/`: 2D structure drawings and R figures
-- `data/*_3d.sdf`: predicted 3D structures, which can be opened in a
+- `data/3d_sdfs`: predicted 3D structures, which can be opened in a
   molecular viewer such as Avogadro
 
 ## Toxins covered
