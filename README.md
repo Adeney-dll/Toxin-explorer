@@ -113,7 +113,12 @@ toxin-explorer/
 │   ├── toxins.txt                input: one toxin name per line
 │   ├── toxin_descriptors.csv     output: CIDs, SMILES and descriptors
 │   ├── similarity_matrix.csv     output: pairwise Tanimoto scores
-│   └── 3d_sdfs                   output: one 3D structure per toxin
+│   ├── notes.md                  single file for project related jotting
+│   ├── code-explain.md           single file for code related jotting
+│   └── 3d_sdfs/
+|       ├── batrachotoxin_3d.sdf      3D SDF file
+│       ├── saxitoxin_3d.sdf          3D SDF file
+│       └── tetrodotoxin_3d.sdf       3D SDF file
 ├── images/
 │   ├── 2d_png                    2D structure drawings
 │   ├── logp_barchart.png         R figure
@@ -170,10 +175,3 @@ To use your own compounds, edit `data/toxins.txt` (one name per line) and run th
 - A name search takes the first PubChem match, so each CID should be checked against PubChem.
 - 3D structures are predicted conformations of the neutral form. Some toxins are charged under physiological conditions.
 - Version 0.5 handles small molecules only. Peptide and protein toxins are not supported.
-
-## References
-
-- PubChem: https://pubchem.ncbi.nlm.nih.gov
-- PubChemPy documentation: https://pubchempy.readthedocs.io
-- RDKit documentation: https://rdkit.org/docs/
-- ggplot2: https://ggplot2.tidyverse.org
