@@ -183,6 +183,10 @@ Released under the MIT License (see `LICENSE`). Data derived from PubChem
 remain subject to PubChem's terms of use.
 
 ## How to cite
+
+If you use Toxin Explorer, please cite:
+
+Fatuyi-Adene, A. D. (2026). *Toxin Explorer* [Software]. Zenodo.
 https://doi.org/10.5281/zenodo.25343744
 
 ## References
