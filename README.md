@@ -1,6 +1,6 @@
 # Toxin Explorer
 
-A small cheminformatics pipeline that retrieves known toxins from PubChem, calculates their physicochemical properties, compares their structures, and produces figures. Version 0.5.0 covers small-molecule toxins only, and the project catalogues known compounds.
+A small cheminformatics pipeline that retrieves known toxins from PubChem, calculates their physicochemical properties, compares their structures, and produces figures. Version 0.5.0 covers small-molecule toxins only, and the project catalogues known compounds. https://doi.org/10.5281/zenodo.25343744
 
 ## What it does
 
@@ -182,9 +182,8 @@ To use your own compounds, edit `data/toxins.txt` (one name per line) and run th
 Released under the MIT License (see `LICENSE`). Data derived from PubChem
 remain subject to PubChem's terms of use.
 
-<!--## How to cite
-
-(Add the Zenodo DOI here after the first release.)-->
+## How to cite
+https://doi.org/10.5281/zenodo.25343744
 
 ## References
 
