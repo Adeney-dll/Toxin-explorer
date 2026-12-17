@@ -23,24 +23,24 @@ This pipeline was assembled as a way to understand the application of python in 
 ### Tetrodotoxin
 - **PubChem CID:** 11174599
 - **Formula:** C11H17N3O8
-- **Source:** Isolated from pufferfish, and has since been found in numerous other marine organisms and a few terrestrial species.
+- **Source:** Isolated from pufferfish, and has since been found in numerous other marine organisms and a few terrestrial species [4].
 
 
-    Bacteria are thought to be the original producers. More than 148 species of TTX-producing bacteria have been identified, indicating that bacteria are the primary producers of TTX in nature.
+    Bacteria are thought to be the original producers. More than 150 species of Tetrodotoxin [TTX]-producing bacteria have been identified, indicating that bacteria are the primary producers of TTX in nature [5].
 
 
-- **Target:** It selectively blocks the action potentials of voltage-gated sodium channels along nerves, skeletal and cardiac muscle membranes. In other words, it blocks the channel, which stops nerves from firing
+- **Target:** It selectively blocks the action potentials of voltage-gated sodium channels along nerves, skeletal and cardiac muscle membranes. In other words, it blocks the channel, which stops nerves from firing [4].
 
 ### Batrachotoxin
 - **PubChem CID:** 6324647
 - **Formula:** C31H42N2O6
-- **Source:** Found in frogs of the genus Phyllobates, birds in the genera Pitohui and Ifrita, and beetles in the genus Choresine.
+- **Source:** Found in frogs of the genus Phyllobates, birds in the genera Pitohui and Ifrita, and beetles in the genus Choresine [6].
 
 
-    The animals don't make it themselves. Neither poison frogs nor poison birds can synthesize BTX, and must obtain it from dietary sources.
+    The animals don't make it themselves. Neither poison frogs nor poison birds can synthesize batrachotoxin [BTX], and must obtain it from dietary sources.
 
 
-    Choresine beetles are described as a putative source, so the beetle link is a likely explanation, not a settled one.
+    Choresine beetles are described as a putative source, so the beetle link is a likely explanation, not a settled one [6].
 
 
 - **Target:** It binds to voltage-gated sodium channels, reducing their ion selectivity and preventing pore closure, which renders them unable to produce action potentials. So it forces the channel open, the opposite of TTX. Its binding site is at the inner pore of the channel.
@@ -132,8 +132,8 @@ toxin-explorer/
     │   ├── similarity.py         writes similarity_matrix.csv
     │   ├── diags.py              writes 2D images
     │   └── plot-3D.py            writes 3D SDF files
-    └── r/
-        └── plot-v                reads the two CSVs, writes the figures
+    └── R/
+        └── plot-v.R                reads the two CSVs, writes the figures
 ```
 
 Run order matters: `descriptors.py` and/or `descr-2.py` creates the CSV that `similarity.py`,
@@ -146,7 +146,7 @@ Tested on Windows (Git Bash) with Python 3.13.3.
 ```bash
 python -m venv venv
 source venv/Scripts/activate
-pip install rdkit pubchempy pandas matplotlib
+pip install -r requirements.txt
 ```
 
 R packages: `ggplot2`, `readr`, `tidyr`.
@@ -174,4 +174,28 @@ To use your own compounds, edit `data/toxins.txt` (one name per line) and run th
 - Descriptors are RDKit calculations, not measurements. Other tools give different values; for example PubChem's own predicted LogP for tetrodotoxin differs from RDKit's.
 - A name search takes the first PubChem match, so each CID should be checked against PubChem.
 - 3D structures are predicted conformations of the neutral form. Some toxins are charged under physiological conditions.
-- Version 0.5 handles small molecules only. Peptide and protein toxins are not supported.
+- Version 0.50 handles small molecules only. Peptide and protein toxins are not supported.
+
+
+## License
+
+Released under the MIT License (see `LICENSE`). Data derived from PubChem
+remain subject to PubChem's terms of use.
+
+<!--## How to cite
+
+(Add the Zenodo DOI here after the first release.)-->
+
+## References
+
+1. PubChem: https://pubchem.ncbi.nlm.nih.gov (CIDs 11174599, 6324647, 56947150)
+
+2. RDKit documentation: https://rdkit.org/docs/
+
+3. PubChemPy documentation: https://pubchempy.readthedocs.io
+
+4. Katikou, P., Gokbulut, C., Kosker, A. R., Campàs, M., & Ozogul, F. (2022). An updated review of tetrodotoxin and its peculiarities. _Marine Drugs_, _20_(1), 47. https://doi.org/10.3390/md20010047
+
+5. Zhang, X., Qiao, K., Cui, R., Xu, M., Cai, S., Huang, Q., & Liu, Z. (2024). Tetrodotoxin: the State-of-the-Art Progress in Characterization, detection, biosynthesis, and transport Enrichment. _Marine Drugs_, _22_(12), 531. https://doi.org/10.3390/md22120531
+
+6. Dumbacher, J. P., Wako, A., Derrickson, S. R., Samuelson, A., Spande, T. F., & Daly, J. W. (2004). Melyrid beetles (Choresine): A putative source for the batrachotoxin alkaloids found in poison-dart frogs and toxic passerine birds. _Proceedings of the National Academy of Sciences_, _101_(45), 15857–15860. https://doi.org/10.1073/pnas.0407197101
