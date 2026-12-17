@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: "Fatuyi-Adene"
     given-names: "Adeniyi Daniel"
+    orcid: https://orcid.org/%200009-0000-8964-4133
 version: "0.5.0"
 date-released: "2026-12-17"
 license: MIT
