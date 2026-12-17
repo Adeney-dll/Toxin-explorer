@@ -1,6 +1,6 @@
 # Toxin Explorer
 
-A small cheminformatics pipeline that retrieves known toxins from PubChem, calculates their physicochemical properties, compares their structures, and produces figures. Version 0.50 covers small-molecule toxins only, and the project catalogues known compounds.
+A small cheminformatics pipeline that retrieves known toxins from PubChem, calculates their physicochemical properties, compares their structures, and produces figures. Version 0.5.0 covers small-molecule toxins only, and the project catalogues known compounds.
 
 ## What it does
 
@@ -174,7 +174,7 @@ To use your own compounds, edit `data/toxins.txt` (one name per line) and run th
 - Descriptors are RDKit calculations, not measurements. Other tools give different values; for example PubChem's own predicted LogP for tetrodotoxin differs from RDKit's.
 - A name search takes the first PubChem match, so each CID should be checked against PubChem.
 - 3D structures are predicted conformations of the neutral form. Some toxins are charged under physiological conditions.
-- Version 0.50 handles small molecules only. Peptide and protein toxins are not supported.
+- Version 0.5.0 handles small molecules only. Peptide and protein toxins are not supported.
 
 
 ## License
