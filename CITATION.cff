@@ -8,7 +8,7 @@ authors:
 version: "0.5.0"
 date-released: "2026-12-17"
 license: MIT
-repository-code: "https://github.com/Adeney-dll/REPO-NAME"
+repository-code: "https://github.com/Adeney-dll/Toxin-explorer"
 abstract: "A small cheminformatics pipeline that retrieves known small-molecule toxins from PubChem, calculates RDKit descriptors, compares structures by Tanimoto similarity, and produces figures."
 keywords:
   - cheminformatics
