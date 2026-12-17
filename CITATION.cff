@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Toxin Explorer"
+type: software
+authors:
+  - family-names: "Fatuyi-Adene"
+    given-names: "Adeniyi Daniel"
+version: "0.5.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/Adeney-dll/REPO-NAME"
+abstract: "A small cheminformatics pipeline that retrieves known small-molecule toxins from PubChem, calculates RDKit descriptors, compares structures by Tanimoto similarity, and produces figures."
+keywords:
+  - cheminformatics
+  - toxins
+  - RDKit
+  - PubChem
