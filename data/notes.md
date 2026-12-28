@@ -57,3 +57,5 @@ The idea has two steps:
 
 The Tanimoto score is:
 > pieces both have ÷ pieces either has = 2 ÷ 5 = 0.4
+
+Toxin-metadata expansion
