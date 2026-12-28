@@ -1,4 +1,6 @@
-,tetrodotoxin,batrachotoxin,saxitoxin
-tetrodotoxin,1.0,0.084,0.203
-batrachotoxin,0.084,1.0,0.128
-saxitoxin,0.203,0.128,1.0
+,tetrodotoxin,batrachotoxin,saxitoxin,aflatoxin B1,T-2 tetraol
+tetrodotoxin,1.0,0.084,0.203,0.036,0.145
+batrachotoxin,0.084,1.0,0.128,0.076,0.133
+saxitoxin,0.203,0.128,1.0,0.056,0.089
+aflatoxin B1,0.036,0.076,0.056,1.0,0.084
+T-2 tetraol,0.145,0.133,0.089,0.084,1.0
