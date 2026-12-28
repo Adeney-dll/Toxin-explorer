@@ -34,5 +34,5 @@ table = pd.read_csv("../../data/toxin_descriptors.csv")
 for index, row in table.iterrows():
     name = row["name"]
     mol = Chem.MolFromSmiles(row["smiles"])
-    Draw.MolToFile(mol, f"../../images/{name}_2d.png", size=(600, 600))
+    Draw.MolToFile(mol, f"../../images/2d_png/{name}_2d.png", size=(600, 600))
     print(f"Saved image for {name}")
